@@ -8,10 +8,10 @@ databas för bosses bokhandel
 
 # Schema
 
-se ![SCHEMA.md](SCEHMA.md)
+se [SCHEMA.md](SCHEMA.md)
 
 # inlamning.sql
 
 gjorde snippets istället bah kör `cat snippets/* > inlamning.sql` :^)
 
-ref ![WHYAREYOULIKETHIS.md](WHYAREYOULIKETHIS.md)
+ref [WHYAREYOULIKETHIS.md](WHYAREYOULIKETHIS.md)
