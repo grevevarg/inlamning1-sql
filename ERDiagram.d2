@@ -1,0 +1,83 @@
+# idk bror dra lite linjer bara är det så noga haha
+
+# SETTINGS
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 0
+  }
+}
+
+direction: right
+
+# TABELLER
+böcker: {
+  shape: sql_table
+  isbn: char(13) {constraint: primary_key}
+  titel: varchar(255) {constraint: not_null}
+  författare: varchar(255)
+  genre: varchar(32)
+  pris: decimal(10,2) {constraint: not_null}
+  lagerstatus: int
+  beskrivning: text
+}
+
+kunder: {
+  shape: sql_table
+  kund_id: int {constraint: [primary_key; auto_increment]}
+  created_at: datetime {constraint: [not_null; default current_timestamp]}
+  namn: varchar(255) {constraint: not_null}
+  email: varchar(255) {constraint: [unique; not_null]}
+  telefon: varchar(16)
+  adress: varchar(255)
+  postnr: char(5)
+  stad: varchar(32)
+}
+
+beställningar: {
+  shape: sql_table
+  ordernummer: int {constraint: [primary_key; auto_increment]}
+  created_at: datetime {constraint: [not_null; default current_timestamp]}
+  kund_id: int {constraint: [foreign_key; not_null]}
+  totalbelopp: decimal(10,2) {constraint: [not_null; default 0.0]}
+  orderstatus: enum('ny', 'betald', 'hanterad', 'skickad') {constraint: [not_null; default 'ny']}
+  updated_at: datetime {constraint: on_update current_timestamp}
+}
+
+orderrader: {
+  shape: sql_table
+  ordernummer: int {constraint: [primary_key; foreign_key; not_null]}
+  isbn: char(13) {constraint: [primary_key; foreign_key; not_null]}
+  pris: decimal(10,2) {constraint: not_null}
+  antal: int {constraint: [not_null; default 1]}
+}
+
+# CONNECTIONS
+
+# TILL BESTÄLLNINGAR
+
+#natlang: EN kund gör NOLL ELLER MÅNGA beställningar
+kunder.kund_id <-> beställningar.kund_id: gör {
+  source-arrowhead.shape: cf-one-required
+  target-arrowhead.shape: cf-many
+}
+
+orderrader.pris -> beställningar.totalbelopp: DATAFLOW(räknar ut) { style.stroke-dash: 3 }
+orderrader.antal -> beställningar.totalbelopp: DATAFLOW(räknar ut) { style.stroke-dash: 3 }
+
+# TILL ORDERRADER
+
+#natlang: EN beställnings ordernummer innehåller EN ELLER MÅNGA orderrader
+beställningar.ordernummer <-> orderrader.ordernummer: innehåller {
+  source-arrowhead.shape: cf-one-required
+  target-arrowhead.shape: cf-many-required
+}
+
+#natlang: EN bok finns i NOLL ELLER MÅNGA orderrader
+böcker.isbn <-> orderrader.isbn: finns i {
+  source-arrowhead.shape: cf-one-required
+  target-arrowhead.shape: cf-many
+}
+
+böcker.pris -> orderrader.pris: DATAFLOW(kopierar) { style.stroke-dash: 3 }
+böcker.lagerstatus <- orderrader.antal: DATAFLOW(subtraherar) { style.stroke-dash: 3 }

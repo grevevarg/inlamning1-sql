@@ -1,0 +1,20 @@
+INSERT INTO kunder (namn, email) VALUES ("alfred ek", "alfred@ek.se");
+INSERT INTO kunder (namn, email) VALUES ("klara dahl", "klara@dahl.se");
+INSERT INTO kunder (namn, email) VALUES ("simon andersson", "simon@andersson.se");
+INSERT INTO kunder (namn, email) VALUES ("marco andersson", "marco@andersson.se");
+INSERT INTO kunder (namn, email) VALUES ("freja lund", "freja@lund.se");
+INSERT INTO kunder (namn, email) VALUES ("ada ek", "ada@ek.se");
+INSERT INTO kunder (namn, email) VALUES ("astrid caesar", "astrid@caesar.se");
+INSERT INTO kunder (namn, email) VALUES ("elsa tesla", "elsa@tesla.se");
+INSERT INTO kunder (namn, email) VALUES ("freja polo", "freja@polo.se");
+INSERT INTO kunder (namn, email) VALUES ("simon guillou", "simon@guillou.se");
+INSERT INTO kunder (namn, email) VALUES ("leon borg", "leon@borg.se");
+INSERT INTO kunder (namn, email) VALUES ("hugo guillou", "hugo@guillou.se");
+INSERT INTO kunder (namn, email) VALUES ("maja wallace", "maja@wallace.se");
+INSERT INTO kunder (namn, email) VALUES ("alfred hansen", "alfred@hansen.se");
+INSERT INTO kunder (namn, email) VALUES ("ada lovelace", "ada@lovelace.se"); -- yo jag fick en natroll på ada lovelace?????
+INSERT INTO kunder (namn, email) VALUES ("ingrid lindgren", "ingrid@lindgren.se");
+INSERT INTO kunder (namn, email) VALUES ("janne lund", "janne@lund.se");
+INSERT INTO kunder (namn, email) VALUES ("ada hansen", "ada@hansen.se");
+INSERT INTO kunder (namn, email) VALUES ("ada strindberg", "ada@strindberg.se");
+INSERT INTO kunder (namn, email) VALUES ("felix dahl", "felix@dahl.se");
