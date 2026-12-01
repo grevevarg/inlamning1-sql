@@ -1,0 +1,94 @@
+# idk bror dra lite linjer bara är det så noga haha
+
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme-id: 0
+  }
+}
+
+direction: right
+
+# schema done
+kunder: {
+  shape: sql_table
+  kund_id: int {constraint: [primary_key; auto_increment]}
+  namn: name: varchar(255)
+  email: varchar(255) {constraint: [unique; not_null]}
+  telefon: varchar(16)
+  adress: varchar(255)
+  postnr: varchar(5)
+  stad: varchar(32)
+}
+
+# schema done
+böcker: {
+  shape: sql_table
+  isbn: char(13) {constraint: primary_key}
+  titel: varchar(255) {constraint: not_null}
+  författare: varchar(255)
+  genre: varchar(32)
+  pris: decimal(10,2) {constraint: not_null}
+  lagerstatus: int
+  beskrivning: text
+}
+
+# schema done
+beställningar: {
+  shape: sql_table
+  ordernummer: int {constraint: primary_key}
+  kund_id: int {constraint: [foreign_key; not_null]}
+  created_at: datetime {constraint: [now; not_null]}
+  totalbelopp: decimal(10,2) {constraint: not_null}
+  status: enum('ny', 'betald', 'hanterad', 'skickad') {constraint: [default 'ny'; not_null]}
+  updated_at: datetime {constraint: [on_update; current_timestamp]}
+}
+
+# schema done
+orderrader: {
+  shape: sql_table
+  ordernummer: int {constraint: not_null}
+  kund_id: int {constraint: foreign_key}
+  isbn: char(13) {constraint: [foreign_key; not_null]}
+  pris: decimal(10,2)
+}
+
+# schema done
+kundvagn: {
+  shape: sql_table
+  kund_id: int {constraint: foreign_key, not_null}
+  isbn: char(13) {constraint: foreign_key, not_null}
+  valid_until: timestamp {constraint: not_null}
+  completed_checkout: boolean {constraint: default 0}
+}
+
+kunder.kund_id <-> kundvagn.kund_id: har {
+  source-arrowhead.shape: cf-many
+  target-arrowhead.shape: cf-many-required
+}
+
+kundvagn.kund_id <-> orderrader.kund_id: checkar ut {
+  source-arrowhead.shape: cf-many-required
+  target-arrowhead.shape: cf-many-required
+}
+
+kunder.kund_id <-> beställningar.kund_id: gör {
+  source-arrowhead.shape: cf-many
+  target-arrowhead.shape: cf-many
+}
+
+böcker.pris -> orderrader.pris: kopierar {}
+
+böcker.isbn <-> kundvagn.isbn: har {
+  source-arrowhead.shape: cf-one-required
+  target-arrowhead.shape: cf-many-required
+}
+
+kundvagn.isbn <-> orderrader.isbn: lägger till {
+  source-arrowhead.shape: cf-one-required
+  target-arrowhead.shape: cf-many-required
+}
+
+orderrader.ordernummer -> beställningar.ordernummer: skapar {}
+
+orderrader.pris -> beställningar.totalbelopp: summerar {}
