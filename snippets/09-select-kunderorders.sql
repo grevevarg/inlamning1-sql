@@ -1,4 +1,4 @@
-USE BossesBok; -- OBS TA BORT SEN BARA FÖR TESTING
+-- USE BossesBok; -- OBS TA BORT SEN BARA FÖR TESTING
 
 -- kunder med ordrar
 SELECT DISTINCT kunder.* -- filtrerar ut rader från beställningartabellen
